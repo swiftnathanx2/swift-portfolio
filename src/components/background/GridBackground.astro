@@ -1,0 +1,35 @@
+<div class="backdrop" aria-hidden="true"></div>
+
+<style>
+  .backdrop {
+    --cell: 32px;
+    --grid: color-mix(in srgb, var(--text) 6%, transparent);
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: var(--cell) var(--cell);
+    mask-image: radial-gradient(ellipse at 70% 20%, black 30%, transparent 85%);
+  }
+  .backdrop::before,
+  .backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--accent) 2px, transparent 2.5px);
+    opacity: 0.15;
+  }
+  .backdrop::before { background-size: calc(var(--cell) * 10) calc(var(--cell) * 8); }
+  .backdrop::after { background-size: calc(var(--cell) * 8) calc(var(--cell) * 12); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .backdrop::before { animation: pulse 6s ease-in-out infinite; }
+    .backdrop::after { animation: pulse 6s ease-in-out 3s infinite; }
+  }
+  @keyframes pulse {
+    50% { opacity: 0.75; }
+  }
+</style>

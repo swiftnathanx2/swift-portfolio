@@ -12,6 +12,9 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/doto": "^6.0.1",
+    "@fontsource/gentium-book-plus": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
     "astro": "^7.5.5"
   },
   "devDependencies": {

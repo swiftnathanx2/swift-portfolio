@@ -1,3 +1,9 @@
+@import "@fontsource-variable/doto";
+@import "@fontsource/gentium-book-plus/400.css";
+@import "@fontsource/gentium-book-plus/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
 :root {
   --bg: #f6f3ec;
   --surface: #fffdf8;
@@ -69,4 +75,61 @@ img {
   border-radius: 4px;
   padding: 0 0.6rem;
   font-size: 0.85rem;
+}
+
+:root {
+  --display: "Doto Variable", monospace;
+  --serif: "Gentium Book Plus", Georgia, serif;
+  --mono: "IBM Plex Mono", monospace;
+}
+body {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.05;
+}
+h2,
+h3 {
+  font-family: var(--serif);
+  line-height: 1.2;
+}
+nav,
+.tags li,
+.role,
+.button {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+section > h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.6rem;
+  background: var(--accent);
+}
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--text);
+  border-radius: 4px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button.primary {
+  background: var(--text);
+  color: var(--bg);
+}
+article.card:hover {
+  border-color: var(--text);
+  box-shadow: 6px 6px 0 var(--line);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }

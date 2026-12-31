@@ -1,0 +1,12 @@
+---
+import { profile } from '../../data/profile.ts'
+---
+<footer class="wrap" id="contact">
+  <h2>Get in touch</h2>
+  <ul class="tags">
+    {profile.links.map((link) => (
+      <li><a href={link.url} rel="noopener noreferrer">{link.label}</a></li>
+    ))}
+  </ul>
+  <p>© {new Date().getFullYear()} {profile.name}</p>
+</footer>
